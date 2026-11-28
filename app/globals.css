@@ -287,11 +287,18 @@ body {
 
 .hero-orbit-upright {
   position: absolute;
+  --orbit-r: var(--orbit-r-src);
   offset-path: circle(var(--orbit-r) at 50% 50%);
   offset-distance: var(--orbit-start);
   offset-anchor: center;
   offset-rotate: 0deg;
   animation: hero-orbit-travel var(--orbit-duration, 70s) linear infinite;
+}
+
+@media (max-width: 1023px) {
+  .hero-orbit-upright {
+    --orbit-r: calc(36% + (var(--orbit-r-src) - 28%) * 0.33);
+  }
 }
 
 .hero-float {
