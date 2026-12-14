@@ -745,6 +745,106 @@ export interface Database {
           }
         ]
       }
+      cohost_postulaciones: {
+        Row: {
+          id: string
+          organizacion_id: string | null
+          full_name: string
+          email: string
+          whatsapp: string
+          city_live: string
+          city_host: string
+          social_link: string
+          role_today: string | null,
+          years_experience: string | null
+          past_events: string | null
+          invite_reach: string | null
+          know_venues: string | null
+          venues_list: string | null
+          why_cohost: string | null
+          meaning_connect: string | null
+          hours_month: string | null
+          quarterly_commitment: string | null
+          follow_methodology: string | null
+          comfort_scale: string | null
+          expectations: string[]
+          revenue_model: string | null
+          conflict_interest: string | null
+          conflict_detail: string | null
+          referral_source: string | null
+          referral_detail: string | null
+          consent: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          organizacion_id?: string | null
+          full_name: string
+          email: string
+          whatsapp: string
+          city_live: string
+          city_host: string
+          social_link: string
+          role_today?: string | null,
+          years_experience?: string | null
+          past_events?: string | null
+          invite_reach?: string | null
+          know_venues?: string | null
+          venues_list?: string | null
+          why_cohost?: string | null
+          meaning_connect?: string | null
+          hours_month?: string | null
+          quarterly_commitment?: string | null
+          follow_methodology?: string | null
+          comfort_scale?: string | null
+          expectations?: string[]
+          revenue_model?: string | null
+          conflict_interest?: string | null
+          conflict_detail?: string | null
+          referral_source?: string | null
+          referral_detail?: string | null
+          consent?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          organizacion_id?: string | null
+          full_name?: string
+          email?: string
+          whatsapp?: string
+          city_live?: string
+          city_host?: string
+          social_link?: string
+          role_today?: string | null,
+          years_experience?: string | null
+          past_events?: string | null
+          invite_reach?: string | null
+          know_venues?: string | null
+          venues_list?: string | null
+          why_cohost?: string | null
+          meaning_connect?: string | null
+          hours_month?: string | null
+          quarterly_commitment?: string | null
+          follow_methodology?: string | null
+          comfort_scale?: string | null
+          expectations?: string[]
+          revenue_model?: string | null
+          conflict_interest?: string | null
+          conflict_detail?: string | null
+          referral_source?: string | null
+          referral_detail?: string | null
+          consent?: boolean
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cohost_postulaciones_organizacion_id_fkey'
+            columns: ['organizacion_id']
+            referencedRelation: 'organizaciones'
+            referencedColumns: ['id']
+          }
+        ]
+      }
       contactos: {
         Row: {
           id: string
@@ -1303,6 +1403,7 @@ export type Asistente = Database['public']['Tables']['asistentes']['Row']
 export type Evento = Database['public']['Tables']['eventos']['Row']
 export type Lead = Database['public']['Tables']['leads']['Row']
 export type Contacto = Database['public']['Tables']['contactos']['Row']
+export type CohostPostulacion = Database['public']['Tables']['cohost_postulaciones']['Row']
 export type FormRow = Database['public']['Tables']['forms']['Row']
 export type FormSubmissionRow = Database['public']['Tables']['form_submissions']['Row']
 export type FeedbackNetworking = Database['public']['Tables']['feedback_networking']['Row']

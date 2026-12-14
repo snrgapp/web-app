@@ -7,6 +7,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[0]['
   { path: '/eventos', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/contacto', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/postula-tu-ciudad', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/co-host', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/pitch', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/ia', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/terminos', changeFrequency: 'yearly', priority: 0.3 },
