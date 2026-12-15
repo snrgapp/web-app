@@ -56,10 +56,6 @@ export async function avisarPostulacionCoHost(reg: PostulacionCoHostAviso) {
   const to = destinatarios()
   if (!to.length) return { success: false, error: 'Sin destinatarios' }
 
-  const origen = [dato(reg.referral_source), dato(reg.referral_detail)]
-    .filter((v) => v !== '—')
-    .join(' · ') || '—'
-
   const templateId = TEMPLATE_REF.startsWith('emt_')
   return sendBirdEmail({
     to,
@@ -69,24 +65,8 @@ export async function avisarPostulacionCoHost(reg: PostulacionCoHostAviso) {
       parameters: {
         nombre: dato(reg.full_name),
         correo: dato(reg.email),
-        whatsapp: dato(reg.whatsapp),
-        ciudad_live: dato(reg.city_live),
-        ciudad_host: dato(reg.city_host),
-        social: dato(reg.social_link),
-        rol: dato(reg.role_today),
-        experiencia: dato(reg.years_experience),
-        alcance: dato(reg.invite_reach),
-        horas: dato(reg.hours_month),
-        compromiso: dato(reg.quarterly_commitment),
-        motivo: dato(reg.why_cohost),
-        expectativas: (reg.expectations || []).filter(Boolean).join(' · ') || '—',
-        origen,
-        fecha: new Date().toLocaleDateString('es-CO', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          timeZone: 'America/Bogota',
-        }),
+        contacto: dato(reg.whatsapp),
+        wa: dato(reg.whatsapp).replace(/\D/g, ''),
       },
     },
     category: 'transactional',
