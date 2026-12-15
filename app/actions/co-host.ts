@@ -3,6 +3,7 @@
 import { createServerClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { getDefaultOrgId } from '@/lib/org-resolver'
+import { avisarPostulacionCoHost } from '@/lib/cohost-aviso'
 
 export type CoHostPayload = {
   full_name: string
@@ -109,6 +110,27 @@ export async function submitCoHostAction(
   if (error) {
     console.error('cohost_postulaciones insert', error)
     return { success: false, error: 'No se pudo enviar. Intenta de nuevo.' }
+  }
+
+  const mail = await avisarPostulacionCoHost({
+    full_name,
+    email,
+    whatsapp,
+    city_live,
+    city_host,
+    social_link,
+    role_today: payload.current_role.trim() || null,
+    years_experience: payload.years_experience || null,
+    invite_reach: payload.invite_reach || null,
+    hours_month: payload.hours_month || null,
+    quarterly_commitment: payload.quarterly_commitment || null,
+    why_cohost: payload.why_cohost.trim() || null,
+    expectations: payload.expectations,
+    referral_source: payload.referral_source || null,
+    referral_detail: payload.referral_detail.trim() || null,
+  })
+  if (!mail.success) {
+    console.error('[co-host] aviso Bird', mail.error)
   }
 
   return { success: true }
